@@ -1,0 +1,9 @@
+# Reusable variable definitions (regexes)
+[vars]
+purpose = '[a-z0-9]+(-[a-z0-9]+)*'
+subject = '[a-z0-9]+(-[a-z0-9]+)*'
+version = 'v[0-9]+(\.[0-9]+)*'        # v1, v2.1, ...
+
+[[rule]]
+files = "*.pdf"                        # which files this rule applies to
+name  = "<purpose>_<subject>[_<version>][_(pub|conf)].pdf"

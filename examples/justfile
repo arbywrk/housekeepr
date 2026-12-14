@@ -1,0 +1,34 @@
+# Example uses of house-keeper. Recipes run from this folder,
+# so house-keeper finds the example rules.toml here.
+# From the project root, run them as `just examples <recipe>`.
+
+# Use the freshly built binary before anything else on PATH
+export PATH := source_directory() + "/../target/release:" + env("PATH")
+
+# List the example recipes
+default:
+    @just --justfile {{source_file()}} --list
+
+[private]
+build:
+    cargo build --release --quiet
+
+# Print every file whose name breaks a rule
+check: build
+    house-keeper
+
+# Count the files that break a rule
+count: build
+    house-keeper | wc -l
+
+# Browse flagged files: preview, open (enter), rename in place (ctrl-r)
+browse: build
+    ./browse.sh
+
+# Rename all flagged files at once in $EDITOR (deleting a line deletes the file!)
+rename: build
+    house-keeper | vidir -
+
+# Show the text of the first pages of a PDF
+preview file:
+    pdftotext -l 2 '{{file}}' - | head -60

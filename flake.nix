@@ -16,6 +16,12 @@
         rust-analyzer
         rustfmt
         clippy
+        just
+
+        # for example usage
+        fzf
+        poppler-utils
+        moreutils
       ];
     };
   };
