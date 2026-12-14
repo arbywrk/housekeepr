@@ -1,7 +1,11 @@
 [package]
-name = "house-keeper"
+name = "housekeepr"
 version = "0.1.0"
 edition = "2024"
+
+[[bin]]
+name = "hk"
+path = "src/main.rs"
 
 [dependencies]
 dirs = "7.0.0"

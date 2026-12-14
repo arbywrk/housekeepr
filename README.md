@@ -1,4 +1,4 @@
-# Housekeeper
+# housekeepr
 
 A simple and configurable tool for aiding in keeping your files organized.
 It reads your rules.toml file, searches and prints the files that don't

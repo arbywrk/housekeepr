@@ -1,5 +1,5 @@
-# Example uses of house-keeper. Recipes run from this folder,
-# so house-keeper finds the example rules.toml here.
+# Example uses of hk. Recipes run from this folder,
+# so hk finds the example rules.toml here.
 # From the project root, run them as `just examples <recipe>`.
 
 # Use the freshly built binary before anything else on PATH
@@ -15,11 +15,11 @@ build:
 
 # Print every file whose name breaks a rule
 check: build
-    house-keeper
+    hk
 
 # Count the files that break a rule
 count: build
-    house-keeper | wc -l
+    hk | wc -l
 
 # Browse flagged files: preview, open (enter), rename in place (ctrl-r)
 browse: build
@@ -27,7 +27,7 @@ browse: build
 
 # Rename all flagged files at once in $EDITOR (deleting a line deletes the file!)
 rename: build
-    house-keeper | vidir -
+    hk | vidir -
 
 # Show the text of the first pages of a PDF
 preview file:

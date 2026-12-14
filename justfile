@@ -8,7 +8,7 @@ default:
 build:
     cargo build --release --quiet
 
-# Install house-keeper into ~/.cargo/bin
+# Install hk into ~/.cargo/bin
 install:
     cargo install --path .
 

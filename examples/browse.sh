@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Browse the files house-keeper flags: preview, open, and rename them without leaving fzf.
+# Browse the files hk flags: preview, open, and rename them without leaving fzf.
 #
 #   type     filter the list
 #   enter    open the selected file
@@ -15,7 +15,7 @@ case "$1" in
       if [[ -n $3 && $3 != */* ]]; then
         mv -n -- "$2" "$(dirname -- "$2")/$3"
       fi
-      echo 'enable-search+change-prompt(browse> )+clear-query+reload(house-keeper)'
+      echo 'enable-search+change-prompt(browse> )+clear-query+reload(hk)'
     else
       setsid xdg-open "$2" >/dev/null 2>&1 &
     fi
@@ -29,7 +29,7 @@ case "$1" in
     exit ;;
 esac
 
-house-keeper | fzf \
+hk | fzf \
   --prompt 'browse> ' \
   --preview 'pdftotext -l 2 {} - | head -60' \
   --bind 'ctrl-r:disable-search+change-prompt(rename> )+transform-query(basename -- {})' \
